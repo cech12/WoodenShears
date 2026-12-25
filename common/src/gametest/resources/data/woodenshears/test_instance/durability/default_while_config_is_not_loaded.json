@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "woodenshears:durability/default_while_config_is_not_loaded",
+  "environment": "woodenshears:durability_200",
+  "structure": "woodenshears:platform",
+  "max_ticks": 100
+}

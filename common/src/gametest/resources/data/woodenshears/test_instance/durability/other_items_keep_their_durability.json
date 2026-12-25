@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "woodenshears:durability/other_items_keep_their_durability",
+  "environment": "woodenshears:durability_200",
+  "structure": "woodenshears:platform",
+  "max_ticks": 100
+}

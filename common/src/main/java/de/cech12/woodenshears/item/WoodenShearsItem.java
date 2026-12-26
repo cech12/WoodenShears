@@ -2,6 +2,7 @@ package de.cech12.woodenshears.item;
 
 import de.cech12.woodenshears.platform.Services;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ShearsItem;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
@@ -16,7 +17,8 @@ public class WoodenShearsItem extends ShearsItem {
      */
     public WoodenShearsItem(Properties properties) {
         super(properties.stacksTo(1)
-                .component(DataComponents.TOOL, ShearsItem.createToolProperties())
+                .delayedComponent(DataComponents.TOOL, ShearsItem::createToolProperties)
+                .dispensed(DispenseBehaviorIds.SHEARS)
                 .cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_ITEMS_LARGE) //should burn as long as a wooden tool
         );
     }

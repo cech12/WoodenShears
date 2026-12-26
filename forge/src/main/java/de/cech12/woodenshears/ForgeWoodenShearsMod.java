@@ -1,16 +1,14 @@
 package de.cech12.woodenshears;
 
+import de.cech12.woodenshears.platform.ForgeConfigHelper;
 import de.cech12.woodenshears.item.WoodenShearsItem;
-import net.minecraft.core.dispenser.ShearsDispenseItemBehavior;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.listener.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -40,16 +38,8 @@ public class ForgeWoodenShearsMod {
      */
     public ForgeWoodenShearsMod(FMLJavaModLoadingContext context) {
         ITEMS.register(context.getModBusGroup());
+        ForgeConfigHelper.registerConfig(context);
         CommonLoader.init();
-    }
-
-    /**
-     * Registers the dispense behaviour of the shears.
-     * @param event FMLCommonSetupEvent
-     */
-    @SubscribeEvent
-    public static void registerDispenseBehavior(FMLCommonSetupEvent event) {
-        DispenserBlock.registerBehavior(WOODEN_SHEARS.get(), new ShearsDispenseItemBehavior());
     }
 
     /**

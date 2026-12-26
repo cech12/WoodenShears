@@ -4,6 +4,7 @@ import de.cech12.woodenshears.Constants;
 import de.cech12.woodenshears.gametest.TestUtils;
 import de.cech12.woodenshears.gametest.WoodenShearsGameTests;
 import de.cech12.woodenshears.platform.Services;
+import de.cech12.woodenshears.item.WoodenShearsItem;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
@@ -55,6 +56,7 @@ public final class RecipeTests {
         tests.add("repair/anvil_fully_repaired_shears_like_vanilla_shears", RecipeTests::anvilFullyRepairedShearsLikeVanillaShears);
         tests.add("repair/grindstone_disenchants_single_shears", RecipeTests::grindstoneDisenchantsSingleShears);
         tests.add("repair/no_repair_material_like_vanilla_shears", RecipeTests::noRepairMaterialLikeVanillaShears);
+        tests.add("repair/other_items_are_not_changed", RecipeTests::otherItemsAreNotChanged);
         tests.add("repair/not_possible_when_unbreakable", RecipeTests::notPossibleWhenUnbreakable);
     }
 
@@ -352,6 +354,18 @@ public final class RecipeTests {
         second.enchant(enchantment(helper, Enchantments.UNBREAKING), 1);
         ItemStack anvilResult = combine(anvil(helper), first, second);
         helper.assertTrue(anvilResult.isEmpty(), "unbreakable wooden shears can be combined in an anvil: " + anvilResult);
+        helper.succeed();
+    }
+
+    /** Only the stored max damage of wooden shears is removed after repairing, other items keep it. */
+    public static void otherItemsAreNotChanged(GameTestHelper helper) {
+        ItemStack vanilla = new ItemStack(Items.SHEARS);
+        vanilla.set(DataComponents.MAX_DAMAGE, 1000);
+        ItemStack before = vanilla.copy();
+        WoodenShearsItem.removeStoredMaxDamage(vanilla);
+        helper.assertTrue(ItemStack.matches(vanilla, before), "vanilla shears were changed: " + vanilla.getComponentsPatch());
+        WoodenShearsItem.removeStoredMaxDamage(ItemStack.EMPTY);
+        helper.assertTrue(ItemStack.EMPTY.isEmpty(), "the empty stack was changed");
         helper.succeed();
     }
 
